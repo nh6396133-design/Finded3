@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Finded – Lost &amp; Found</title>
+<meta name="theme-color" content="#080808">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Finded">
+<link rel="icon" href="img/found-logo.png" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="css/style.css">
+</head><body>
+
+<!-- ============ LOGIN / REGISTER ============ -->
+<div id="authView" class="split hide">
+ <aside class="hero">
+  <div class="orbit" aria-hidden="true"><span>📱</span><span>🔑</span><span>👜</span><span>📄</span><span>🚗</span><span>💍</span></div>
+  <img src="img/icon-512.png" class="logo" alt="Finded Lost and Found logo" width="132" height="132">
+  <h1>Finded</h1>
+  <p class="tagline">Lost &amp; Found: it’s your own</p>
+  <p>Lost something? Found something? Finded brings people together to return lost belongings.</p>
+  <ol class="steps"><li><b>Report</b> what you lost or found.</li><li><b>Match</b> Finded compares both sides.</li><li><b>Reunite</b> phone and address appear on a match.</li></ol>
+ </aside>
+ <section class="authbox">
+  <div class="seg"><button id="a1" class="on">Log in</button><button id="a2">Create account</button></div>
+  <form id="lf" novalidate>
+   <label>Email<input id="lfem" name="em" type="email" autocomplete="username"></label>
+   <label>Password<input name="pw" type="password" autocomplete="current-password"></label>
+   <label class="chk"><input type="checkbox" name="rem"> Remember my email</label>
+   <label class="chk"><input type="checkbox" name="keep"> Keep me signed in on this device for 14 days. Use only on your own phone or computer.</label>
+   <button class="btn" type="submit">Log in</button><div id="lmsg" class="err" role="alert"></div>
+  </form>
+  <form id="rf" class="hide" novalidate>
+   <div class="two"><label>Full name<input name="name"></label><label>CNIC number<input name="cnic" inputmode="numeric" autocomplete="off"></label></div>
+   <div class="two"><label>Phone number<input name="phone" type="tel"></label><label>Email<input name="em" type="email" autocomplete="username"></label></div>
+   <div class="two"><label>Password (8+ chars, upper, lower, number)<input name="pw" id="rpw" type="password" autocomplete="new-password"></label><label>Confirm password<input name="pw2" type="password" autocomplete="new-password"></label></div>
+   <div class="meter"><i id="mi"></i></div><button class="btn" type="submit">Create account</button><p class="note">Your password is never stored. It is used to lock (encrypt) your data in this browser.</p><div id="rmsg" class="err" role="alert"></div>
+  </form>
+ </section>
+</div>
+
+<!-- ============ APP SHELL ============ -->
+<div id="shell" class="shell hide">
+ <nav class="side">
+  <div class="brand"><img src="img/found-logo.png" alt="Finded logo" width="38" height="38"> Finded</div>
+  <a href="#/dashboard" data-n="dashboard"><span class="ni">📊</span>Dashboard</a>
+  <a href="#/report" data-n="report"><span class="ni">➕</span>New report</a>
+  <a href="#/records" data-n="records"><span class="ni">🗂️</span>Records</a>
+  <a href="#/matches" data-n="matches"><span class="ni">🤝</span>Matches <em id="mcount" class="badge hide"></em></a>
+  <a href="#/police" data-n="police"><span class="ni">🛡️</span>Police help</a>
+  <a href="#/classes" data-n="classes"><span class="ni">🧩</span>Item classes</a>
+  <a href="#/account" data-n="account"><span class="ni">🔒</span>Account</a>
+  <a href="#/appearance" data-n="appearance"><span class="ni">🎨</span>Appearance</a>
+  <a href="#/admin" data-n="admin" id="adminNav" class="hide"><span class="ni">🛡️</span>Admin</a>
+  <div class="me"><b id="meName"></b><small id="meMail"></small><button class="ghost" id="out">Log out</button></div>
+ </nav>
+ <main class="content">
+
+  <section data-v="dashboard">
+   <h2>Welcome back, <span id="hi"></span></h2>
+   <div class="stats" id="stats"></div>
+   <div class="row">
+    <div class="card"><h3>Lost vs found</h3><div class="donutwrap"><svg viewBox="0 0 140 140" id="donut" width="170" height="170"></svg><ul id="legend" class="legend"></ul></div></div>
+    <div class="card"><h3>By item type</h3><div id="bars"></div></div>
+   </div>
+   <div class="card"><h3>Recent activity</h3><div id="recent"></div></div>
+  </section>
+
+  <section data-v="report">
+   <h2>New report</h2>
+   <form id="f" class="card" novalidate>
+    <div class="kind">
+     <label class="lost"><input type="radio" name="kind" value="lost" checked><span>I lost something</span></label>
+     <label class="found"><input type="radio" name="kind" value="found"><span>I found something</span></label>
+    </div>
+    <h3>Your details</h3>
+    <div class="three"><label>Name<input name="pname"></label><label>Address<input name="address"></label><label>Phone<input name="phone" type="tel"></label></div>
+    <h3>Item details</h3>
+    <label class="photo-field">Item photo <span class="mut">(optional — add a clear picture of the lost or found item)</span>
+     <input id="itemPhoto" name="itemPhoto" type="file" accept="image/*" capture="environment">
+    </label>
+    <div id="photoPreview" class="photo-preview hide" aria-live="polite"></div>
+    <div class="three">
+     <label>Item type<select name="type" id="type"></select></label>
+     <label data-for="electronic document simple">Item name<input name="name"></label>
+     <label data-for="electronic">Model<input name="model"></label>
+     <label data-for="document">Document type<select name="doctype"><option>Educational</option><option>Business</option></select></label>
+     <label data-for="amount">Amount (Rs.)<input name="amount" type="number" min="0"></label>
+     <label data-for="automobile">Vehicle name<input name="vname"></label>
+     <label data-for="automobile">Brand<input name="brand"></label>
+     <label data-for="automobile">Model year<input name="year" type="number"></label>
+     <label data-for="automobile">Number plate<input name="plate"></label>
+     <label data-for="simple">Kind of item<input name="stype"></label>
+     <label>Area<input name="area"></label>
+     <label>Date<input name="date" type="date"></label>
+    </div>
+    <label class="chk"><input type="checkbox" name="share" checked> Share this report. If it matches, my name, phone number and address are shown to the other person so we can meet. My CNIC is never shared.</label>
+    <button class="btn" type="submit">Save report</button><span id="msg" class="ok"></span>
+   </form>
+  </section>
+
+  <section data-v="records">
+   <h2>Records</h2>
+   <div class="card">
+    <div class="bar"><input id="q" placeholder="Search name, area, phone…"><select id="fk"><option value="">All</option><option value="lost">Lost</option><option value="found">Found</option></select><button class="ghost" id="csv">Download CSV</button><button class="ghost" id="clr">Clear all</button></div>
+    <div class="wrap"><table><thead><tr><th>Status</th><th>Person</th><th>Phone</th><th>Item</th><th>Area</th><th>Date</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+    <p id="empty" class="mut hide">No records yet. Add one from New report.</p>
+   </div>
+  </section>
+
+  <section data-v="matches">
+   <h2>Matches</h2>
+   <p class="mut">Finded uses smart field-based matching. Only matches scoring 90% or higher are shown. If a new match appears while this app is open, Finded alerts you. Matching currently works only with reports available in this browser/device; cross-device alerts need the online Supabase backend.</p>
+   <button class="ghost" id="enableAlerts" type="button">Enable match notifications</button> <span id="notifyMsg" class="mut" role="status"></span>
+   <div id="matches"></div>
+  </section>
+
+  <section data-v="police">
+   <h2>Police assistance</h2>
+   <p class="mut">Register a police station contact or record a request for help with a lost or found item. Station details are not verified by Finded. Station contacts are saved in this browser. Your assistance requests are encrypted with your account password and saved on this device only.</p>
+   <div class="row">
+    <form id="stationForm" class="card" novalidate>
+     <h3>Police station details</h3>
+     <label>Police station name<input name="station" required maxlength="100" placeholder="e.g. City Police Station"></label>
+     <div class="two"><label>Police station ID<input name="stationId" required maxlength="40"></label><label>Constable phone number<input name="constablePhone" type="tel" required maxlength="30"></label></div>
+     <label>Station area / address<input name="stationArea" required maxlength="160"></label>
+     <button class="btn" type="submit">Save station contact</button><p id="stationMsg" class="mut" role="status"></p>
+    </form>
+    <form id="policeRequestForm" class="card" novalidate>
+     <h3>Request police assistance</h3>
+     <label>Your name<input name="requester" required maxlength="100"></label>
+     <div class="two"><label>Contact phone<input name="contact" type="tel" required maxlength="30"></label><label>Related report<select name="requestKind"><option value="lost">Lost item</option><option value="found">Found item</option><option value="other">Other assistance</option></select></label></div>
+     <label>Details<textarea name="details" required maxlength="1000" rows="3" placeholder="Describe what happened and where..."></textarea></label>
+     <button class="btn" type="submit">Save assistance request</button><p id="requestMsg" class="mut" role="status"></p>
+    </form>
+   </div>
+   <div class="card"><h3>Saved police station contacts</h3><div class="wrap"><table><thead><tr><th>Station</th><th>Station ID</th><th>Area</th><th>Constable phone</th><th></th></tr></thead><tbody id="stationRows"></tbody></table></div><p id="stationEmpty" class="mut">No station contacts saved yet.</p></div>
+   <div class="card"><h3>Your assistance requests</h3><div class="wrap"><table><thead><tr><th>Date</th><th>Type</th><th>Details</th><th>Contact</th><th></th></tr></thead><tbody id="policeRequestRows"></tbody></table></div><p id="requestEmpty" class="mut">No assistance requests saved yet.</p></div>
+   <div class="admin-warning"><b>Important safety note</b><p>Finded does not send reports to a police department or verify station identities. For emergencies or urgent danger, contact your local emergency services directly. Do not use this app as an emergency service.</p></div>
+  </section>
+
+  <section data-v="classes">
+   <h2>Item classes</h2>
+   <p class="mut">The same classes as the original C++ program, shown as cards. Each item class exists for both people: the one who lost and the one who found.</p>
+   <div class="tree"><div class="node">Admin</div><div class="node">lose_person</div><div class="node">found_person</div></div>
+   <div class="classes" id="classes"></div>
+  </section>
+
+  <section data-v="account">
+   <h2>Account &amp; security</h2>
+   <div class="card"><h3>Your profile</h3>
+    <p><b id="acName"></b><br><span id="acMail" class="mut"></span></p>
+    <p>CNIC: <b id="acCnic"></b> &nbsp; Phone: <b id="acPhone"></b></p>
+    <h3>How your data is protected</h3>
+    <ul class="sec">
+     <li>Profile and reports are encrypted (AES-256-GCM) with a key made from your password.</li>
+     <li>The password is never saved. Login is checked with PBKDF2 (200,000 rounds + random salt).</li>
+     <li>After 5 wrong attempts the account is locked for a while, and the wait grows each time.</li>
+     <li>You are logged out after 5 minutes of inactivity, and the key is wiped from memory.</li>
+     <li>Reloading the page logs you out. A page security policy blocks injected scripts and network calls.</li>
+     <li>Reports you choose to share for matching hold item details, your name, phone number and address. This shared part is not encrypted, so matching can work.</li>
+     <li>CNIC and phone are shown masked. All typed text is escaped to stop script injection.</li>
+    </ul></div>
+   <div class="card"><h3>Session</h3><p class="mut">Log out to lock your data and stop being remembered on this device.</p><button class="ghost" id="out2">Log out</button></div>
+   <div class="row">
+    <form id="pf" class="card" novalidate><h3>Change password</h3>
+     <label>Current password<input name="cur" type="password" autocomplete="current-password"></label>
+     <label>New password<input name="npw" type="password" autocomplete="new-password"></label>
+     <label>Confirm new password<input name="npw2" type="password" autocomplete="new-password"></label>
+     <button class="btn" type="submit">Change password</button><div id="pmsg" class="err" role="alert"></div></form>
+    <form id="df" class="card" novalidate><h3>Delete account</h3>
+     <p class="mut">This permanently erases your account and all your reports from this browser.</p>
+     <label>Enter password to confirm<input name="dpw" type="password" autocomplete="current-password"></label>
+     <button class="btn" style="background:var(--rust)" type="submit">Delete my account</button><div id="dmsg" class="err" role="alert"></div></form>
+   </div>
+  </section>
+
+  <section data-v="appearance">
+   <div class="appearance-heading">
+    <div><p class="eyebrow">PERSONALISE YOUR SPACE</p><h2>Interface &amp; appearance</h2>
+     <p class="mut">Choose the colours and motion that feel right. Your choice is saved on this device.</p></div>
+    <span class="appearance-mark">✦</span>
+   </div>
+   <div class="card appearance-card">
+    <h3>Choose a colour theme</h3>
+    <p class="mut">Preview a style instantly. Your logo artwork stays unchanged.</p>
+    <div class="theme-grid" id="themeChoices">
+     <button type="button" class="theme-choice" data-theme-choice="gold" aria-pressed="false"><span class="swatches gold-swatches"><i></i><i></i><i></i></span><b>Golden</b><small>Warm gold &amp; cream</small></button>
+     <button type="button" class="theme-choice" data-theme-choice="blue" aria-pressed="false"><span class="swatches blue-swatches"><i></i><i></i><i></i></span><b>Ocean blue</b><small>Blue &amp; silver</small></button>
+     <button type="button" class="theme-choice" data-theme-choice="green" aria-pressed="false"><span class="swatches green-swatches"><i></i><i></i><i></i></span><b>Emerald</b><small>Green &amp; ivory</small></button>
+     <button type="button" class="theme-choice" data-theme-choice="midnight" aria-pressed="false"><span class="swatches midnight-swatches"><i></i><i></i><i></i></span><b>Midnight</b><small>Dark &amp; gold</small></button>
+    </div>
+   </div>
+   <div class="card appearance-card">
+    <h3>Interface motion</h3>
+    <p class="mut">Control transitions and subtle page animations.</p>
+    <label class="motion-toggle"><span><b>Enable animations</b><small>Soft entrance, hover and button effects</small></span><input id="motionToggle" type="checkbox" checked></label>
+    <label class="motion-toggle"><span><b>Reduce motion</b><small>Use fewer transitions for a calmer experience</small></span><input id="reduceMotionToggle" type="checkbox"></label>
+   </div>
+   <div class="appearance-preview" id="appearancePreview">
+    <span class="preview-kicker">LIVE PREVIEW</span><div class="preview-window"><div class="preview-top"><i></i><i></i><i></i><span>FOUND</span></div><div class="preview-body"><div class="preview-pin">⌖</div><div><b>Lost item reunited</b><small>Find • Match • Return</small></div><span class="preview-pill">FOUND</span></div></div>
+   </div>
+   <p class="mut appearance-note" id="appearanceMsg" role="status">Your interface preferences are saved on this device.</p>
+  </section>
+
+  <section data-v="admin">
+   <h2>Admin dashboard</h2>
+   <div class="admin-warning"><b>Local preview — not secure account administration</b><p>This version stores accounts in this browser only. The admin email gate is a user-interface check, not server-side authorization. It cannot securely manage accounts on other devices. Connect Supabase Auth and server-side admin policies before using this for real users.</p></div>
+   <div class="stats" id="adminStats"></div>
+   <div class="card"><div class="bar"><input id="adminQuery" placeholder="Search account email…"><button class="ghost" id="adminRefresh" type="button">Refresh</button></div><div class="wrap"><table><thead><tr><th>Account email</th><th>Local status</th><th>Actions</th></tr></thead><tbody id="adminUsers"></tbody></table></div><p id="adminEmpty" class="mut hide">No local accounts found.</p></div>
+   <div id="adminMsg" class="mut" role="status"></div>
+  </section>
+
+ </main>
+
+ <div id="matchToast" class="match-toast hide" role="status" aria-live="polite"></div>
+</div>
+<script src="js/app.js"></script>
+<script src="js/pwa.js"></script>
+<button id="installApp" type="button" hidden>⬇ Install FOUND app</button>
+</body></html>

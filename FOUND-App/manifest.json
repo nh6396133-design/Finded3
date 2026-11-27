@@ -1,0 +1,25 @@
+{
+  "name": "FOUND \u2013 Lost & Found",
+  "short_name": "Finded",
+  "description": "Finded helps people report lost and found items and reconnect them. Personalise your interface with themes and motion settings.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7f2e6",
+  "theme_color": "#d6a83b",
+  "icons": [
+    {
+      "src": "img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
